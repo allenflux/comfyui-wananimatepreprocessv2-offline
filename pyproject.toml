@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-wananimatepreprocessv2-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-WanAnimatePreprocessV2 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.10.3"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-wananimatepreprocessv2-offline"
+Upstream = "https://github.com/Likhith-24/ComfyUI-WanAnimatePreprocessV2.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-WanAnimatePreprocessV2 (Offline)"
+Icon = ""
