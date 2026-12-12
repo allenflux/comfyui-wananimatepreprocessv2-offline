@@ -105,14 +105,9 @@ const BODY_EDGE_COLOR  = 0x9fe9c6;
 //      user has not vendored yet, but offline + slow networks now succeed.
 //
 // To vendor (one-time), from this directory:
-//   curl -L https://unpkg.com/three@0.158.0/build/three.module.js -o three.module.js
-//   curl -L https://unpkg.com/three@0.158.0/examples/jsm/controls/OrbitControls.js -o three_orbit.js
-//   curl -L https://unpkg.com/three@0.158.0/examples/jsm/controls/TransformControls.js -o three_transform.js
 const THREE_VERSION = "0.158.0";
-const CDN_BASES = [
-    `https://unpkg.com/three@${THREE_VERSION}`,
-    `https://cdn.jsdelivr.net/npm/three@${THREE_VERSION}`,
-];
+// 离线包已内置本地 three.module.js / three_orbit.js / three_transform.js，禁用外网 CDN 回退
+const CDN_BASES = [];
 
 async function _tryLocalThreeStack() {
     // import.meta.url lets us locate sibling files without hardcoding the
