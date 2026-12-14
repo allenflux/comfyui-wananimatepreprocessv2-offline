@@ -1,4 +1,4 @@
-# ComfyUI-WanAnimatePreprocessV2 · 接线图册
+# WanAnimatePreprocessV2 · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[上一页](ports-01.md)
 
@@ -17,17 +17,7 @@
 
 工作流标识 `WanIrisControlNetV2`　·　菜单 `WanAnimatePreprocess_V2/Gaze`
 
-```mermaid
-flowchart LR
-    N["Wan Iris ControlNet Conditioning (V2)"]
-    A["iris_data_json · STRING<br/>image_width · INT<br/>image_height · INT<br/>render_style · COMBO<br/>另有 4 项"] -->|必填| N
-    B["face_bboxes · BBOX<br/>reference_image · IMAGE<br/>overlay_alpha · FLOAT"] -->|可选| N
-    N -->|输出| Z["control_image · IMAGE<br/>iris_mask · MASK<br/>info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Iris ControlNet Conditioning (V2) · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -52,15 +42,7 @@ flowchart LR
 
 工作流标识 `EARBlinkDetectorC2C`　·　菜单 `WanAnimatePreprocess_V2/KANIBUS`
 
-```mermaid
-flowchart LR
-    N["EAR Blink Detector"]
-    A["pose_data · POSEDATA<br/>threshold · FLOAT<br/>min_consecutive_frames · INT<br/>fps · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["blink_report_json · STRING<br/>ear_series_json · STRING<br/>blink_count · INT<br/>blink_rate_hz · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EAR Blink Detector · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,17 +62,7 @@ flowchart LR
 
 工作流标识 `PupilDilationTrackerC2C`　·　菜单 `WanAnimatePreprocess_V2/KANIBUS`
 
-```mermaid
-flowchart LR
-    N["Pupil Dilation Tracker"]
-    A["pose_data · POSEDATA<br/>normaliser · COMBO<br/>event_threshold · FLOAT<br/>min_consecutive_frames · INT<br/>另有 2 项"] -->|必填| N
-    B["face_bboxes · BBOX"] -->|可选| N
-    N -->|输出| Z["dilation_report_json · STRING<br/>radius_series_json · STRING<br/>mean_normalized · FLOAT<br/>stddev_normalized · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pupil Dilation Tracker · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,15 +84,7 @@ flowchart LR
 
 工作流标识 `SaccadeClassifierC2C`　·　菜单 `WanAnimatePreprocess_V2/KANIBUS`
 
-```mermaid
-flowchart LR
-    N["Saccade Classifier (300 /s)"]
-    A["pose_data · POSEDATA<br/>fps · FLOAT<br/>velocity_threshold_deg_s · FLOAT<br/>min_consecutive_frames · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["saccade_report_json · STRING<br/>velocity_series_json · STRING<br/>saccade_count · INT<br/>saccade_rate_hz · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Saccade Classifier (300°/s) · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,17 +105,7 @@ flowchart LR
 
 工作流标识 `WanSHLightingTransferV2`　·　菜单 `WanAnimatePreprocess_V2/Lighting`
 
-```mermaid
-flowchart LR
-    N["Wan SH Lighting Transfer (V2)"]
-    A["source_image · IMAGE<br/>source_normal · IMAGE<br/>operation · COMBO<br/>rotate_yaw_deg · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["source_albedo · IMAGE<br/>target_image · IMAGE<br/>target_normal · IMAGE<br/>target_albedo · IMAGE"] -->|可选| N
-    N -->|输出| Z["relit_image · IMAGE<br/>sh_coeffs_json · STRING<br/>shading_map · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan SH Lighting Transfer (V2) · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,17 +128,7 @@ flowchart LR
 
 工作流标识 `WanQualityScorerJitterV2`　·　菜单 `WanAnimatePreprocess_V2/Quality`
 
-```mermaid
-flowchart LR
-    N["Wan Quality Scorer   Temporal Jitter (V2)"]
-    A["pose_data_json · STRING<br/>image_diagonal_px · FLOAT<br/>confidence_threshold · FLOAT<br/>max_velocity_px · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["expression_coeffs_json · STRING"] -->|可选| N
-    N -->|输出| Z["metrics_json · STRING<br/>quality_score · FLOAT<br/>mean_body_velocity · FLOAT<br/>mean_face_velocity · FLOAT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Quality Scorer — Temporal Jitter (V2) · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

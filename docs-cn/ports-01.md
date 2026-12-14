@@ -1,4 +1,4 @@
-# ComfyUI-WanAnimatePreprocessV2 · 接线图册
+# WanAnimatePreprocessV2 · 接线图册
 
 [返回节点索引](../readme.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `WanPose3DRefineNLFV2`　·　菜单 `WanAnimatePreprocess/Pose`
 
-```mermaid
-flowchart LR
-    N["Wan Pose 3D Refine   NLF (V2)"]
-    A["pose_data · POSEDATA<br/>images · IMAGE<br/>nlf_model · COMBO<br/>device · COMBO<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Pose 3D Refine — NLF (V2) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -51,15 +43,7 @@ flowchart LR
 
 工作流标识 `WanFaceController3DV2`　·　菜单 `WanAnimatePreprocessV2/extras`
 
-```mermaid
-flowchart LR
-    N["Wan Face Controller 3D"]
-    B["pose_data · POSEDATA<br/>images · IMAGE<br/>model · POSEMODEL<br/>detection_threshold · FLOAT<br/>另有 9 项"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>info · STRING<br/>coeff_time_series_json · STRING<br/>preview_image · IMAGE<br/>另有 8 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Face Controller 3D · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -95,17 +79,7 @@ flowchart LR
 
 工作流标识 `WanGazeETHXGazeV2`　·　菜单 `WanAnimatePreprocessV2/extras`
 
-```mermaid
-flowchart LR
-    N["Wan Gaze   ETH-XGaze Post-Processor (V2)"]
-    A["pose_data · POSEDATA<br/>images · IMAGE<br/>checkpoint · COMBO"] -->|必填| N
-    B["checkpoint_path_override · STRING<br/>device · COMBO<br/>blend · FLOAT<br/>batch_size · INT"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Gaze — ETH-XGaze Post-Processor (V2) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -125,17 +99,7 @@ flowchart LR
 
 工作流标识 `WanPoseDetectViTPoseV2`　·　菜单 `WanAnimatePreprocessV2/extras`
 
-```mermaid
-flowchart LR
-    N["Wan Pose Detect   YOLO + ViTPose (V2)"]
-    A["images · IMAGE<br/>model · POSEMODEL"] -->|必填| N
-    B["detection_threshold · FLOAT<br/>pose_threshold · FLOAT<br/>use_clahe · BOOLEAN<br/>use_blur_for_pose · BOOLEAN<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Pose Detect — YOLO + ViTPose (V2) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -158,17 +122,7 @@ flowchart LR
 
 工作流标识 `WanPoseFormatConvertV2`　·　菜单 `WanAnimatePreprocessV2/extras`
 
-```mermaid
-flowchart LR
-    N["Wan Pose Format Convert   OP18   BODY-25 / COCO-17 / MP-33 (V2)"]
-    A["pose_data · POSEDATA<br/>target_format · COMBO"] -->|必填| N
-    B["use_metas · COMBO<br/>emit_face · BOOLEAN<br/>emit_hands · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>pose_keypoint · POSE_KEYPOINT<br/>info · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan Pose Format Convert — OP18 → BODY-25 / COCO-17 / MP-33 (V2) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -187,17 +141,7 @@ flowchart LR
 
 工作流标识 `DepthPoseCannyCombinedV2`　·　菜单 `WanAnimatePreprocess_V2`
 
-```mermaid
-flowchart LR
-    N["Depth + Pose + Canny Combined (V2)"]
-    A["images · IMAGE<br/>width · INT<br/>height · INT<br/>enable_depth · BOOLEAN<br/>另有 18 项"] -->|必填| N
-    B["external_depth_map · IMAGE<br/>damodel_v2 · DAMODEL<br/>da3_model · DA3MODEL<br/>depthcrafter_model · DEPTHCRAFTER_MODEL<br/>另有 7 项"] -->|可选| N
-    N -->|输出| Z["depth_map · IMAGE<br/>pose_map · IMAGE<br/>canny_map · IMAGE<br/>normal_map · IMAGE<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Depth + Pose + Canny Combined (V2) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -247,17 +191,7 @@ flowchart LR
 
 工作流标识 `DrawViTPoseV2`　·　菜单 `WanAnimatePreprocess_V2`
 
-```mermaid
-flowchart LR
-    N["Draw ViT Pose (V2)"]
-    A["pose_data · POSEDATA<br/>width · INT<br/>height · INT<br/>retarget_padding · INT<br/>另有 4 项"] -->|必填| N
-    B["draw_iris · BOOLEAN<br/>draw_gaze · BOOLEAN<br/>iris_radius · INT<br/>gaze_arrow_len · INT<br/>另有 9 项"] -->|可选| N
-    N -->|输出| Z["pose_images · IMAGE<br/>face_video · IMAGE<br/>face_cfg_scale · FLOAT<br/>critic_report_json · STRING<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Draw ViT Pose (V2) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -295,15 +229,7 @@ flowchart LR
 
 工作流标识 `OnnxDetectionModelLoaderV2`　·　菜单 `WanAnimatePreprocess_V2`
 
-```mermaid
-flowchart LR
-    N["ONNX Detection Model Loader (V2)"]
-    A["vitpose_model · COMBO<br/>yolo_model · COMBO<br/>onnx_device · COMBO"] -->|必填| N
-    N -->|输出| Z["model · POSEMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ONNX Detection Model Loader (V2) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -318,17 +244,7 @@ flowchart LR
 
 工作流标识 `PoseAndFaceDetectionV2`　·　菜单 `WanAnimatePreprocess_V2`
 
-```mermaid
-flowchart LR
-    N["Pose and Face Detection (V2)"]
-    A["model · POSEMODEL<br/>images · IMAGE<br/>width · INT<br/>height · INT<br/>另有 61 项"] -->|必填| N
-    B["bbox_override · BBOX<br/>landmark_overrides_json · STRING<br/>face_resize_filter · COMBO<br/>face_sr · COMBO<br/>另有 6 项"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>face_images · IMAGE<br/>key_frame_body_points · STRING<br/>bboxes · BBOX<br/>另有 10 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pose and Face Detection (V2) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -428,15 +344,7 @@ flowchart LR
 
 工作流标识 `WanAnimateFaceQualityCheckV2`　·　菜单 `WanAnimatePreprocess_V2`
 
-```mermaid
-flowchart LR
-    N["Wan-Animate Face Quality Check (V2)"]
-    A["face_images · IMAGE<br/>blur_threshold · FLOAT<br/>min_eye_brightness · FLOAT<br/>auto_repair_bad_frames · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["face_images_repaired · IMAGE<br/>good_frame_ratio · FLOAT<br/>report_json · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Wan-Animate Face Quality Check (V2) · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
